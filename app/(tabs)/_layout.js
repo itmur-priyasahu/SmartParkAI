@@ -1,0 +1,6 @@
+import React from 'react';
+import { Redirect, Tabs } from 'expo-router';
+import { useAuth } from '../../src/context/AuthContext';
+import { useTheme } from '../../src/context/ThemeContext';
+export default function TabLayout(){const{colors}=useTheme();const{user,loading}=useAuth();if(!loading&&!user)return <Redirect href="/(auth)/login"/>;return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:colors.primary,tabBarInactiveTintColor:colors.muted,tabBarStyle:{backgroundColor:colors.surface,borderTopColor:colors.border,height:66,paddingTop:8,paddingBottom:8},tabBarLabelStyle:{fontSize:10,fontWeight:'700'}}}><Tabs.Screen name="index" options={{title:'Home',tabBarIcon:({color})=><TabIcon glyph="⌂" color={color}/>}}/><Tabs.Screen name="nearby" options={{title:'Nearby',tabBarIcon:({color})=><TabIcon glyph="⌖" color={color}/>}}/><Tabs.Screen name="bookings" options={{title:'Booking',tabBarIcon:({color})=><TabIcon glyph="▣" color={color}/>}}/><Tabs.Screen name="history" options={{title:'History',tabBarIcon:({color})=><TabIcon glyph="◷" color={color}/>}}/><Tabs.Screen name="profile" options={{title:'Profile',tabBarIcon:({color})=><TabIcon glyph="●" color={color}/>}}/></Tabs>;}
+function TabIcon({glyph,color}){const{Text}=require('react-native');return <Text style={{fontSize:22,color,fontWeight:'700',lineHeight:24}}>{glyph}</Text>;}

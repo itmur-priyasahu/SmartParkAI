@@ -1,0 +1,12 @@
+import React, { useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { Link, router } from 'expo-router';
+import { signUp } from '../../src/lib/authActions';
+import { isFirebaseConfigured } from '../../src/lib/firebase';
+import { useTheme } from '../../src/context/ThemeContext';
+import { Button, ErrorText, Field } from '../../src/components/UI';
+export default function SignupScreen() {
+ const { colors } = useTheme(); const [name,setName]=useState(''); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [error,setError]=useState('');
+ async function submit(){setError(''); if(!name.trim()||!email.trim()||password.length<6)return setError('Enter your name, email and a password with at least 6 characters.'); setBusy(true); try{await signUp(name,email,password);router.replace('/(tabs)');}catch(e){setError(e.message||'Could not create account.');}finally{setBusy(false);}}
+ return <KeyboardAvoidingView style={{flex:1,backgroundColor:colors.background}} behavior={Platform.OS==='ios'?'padding':undefined}><ScrollView contentContainerStyle={{flexGrow:1,justifyContent:'center',padding:25}} keyboardShouldPersistTaps="handled"><Text style={{color:colors.primary,fontWeight:'900',letterSpacing:2,marginBottom:18}}>SMARTPARK AI</Text><Text style={{color:colors.text,fontSize:28,fontWeight:'900',marginBottom:8}}>Create account</Text><Text style={{color:colors.muted,marginBottom:26}}>Join smarter, simpler parking.</Text>{!isFirebaseConfigured?<Text style={{color:colors.muted,marginBottom:15}}>Add Firebase credentials in .env before creating accounts.</Text>:null}<Field label="Full name" value={name} onChangeText={setName} placeholder="Your name" autoCapitalize="words"/><Field label="Email address" value={email} onChangeText={setEmail} placeholder="you@example.com" keyboardType="email-address"/><Field label="Password (min. 6 characters)" value={password} onChangeText={setPassword} placeholder="Create a password" secureTextEntry/><ErrorText>{error}</ErrorText><Button title="Create account" onPress={submit} loading={busy} disabled={!isFirebaseConfigured}/><View style={{flexDirection:'row',justifyContent:'center',marginTop:24}}><Text style={{color:colors.muted}}>Already have an account? </Text><Link href="/(auth)/login" style={{color:colors.primary,fontWeight:'800'}}>Sign in</Link></View></ScrollView></KeyboardAvoidingView>;
+}

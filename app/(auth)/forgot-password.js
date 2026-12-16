@@ -1,0 +1,8 @@
+import React, { useState } from 'react';
+import { ScrollView, Text } from 'react-native';
+import { Link } from 'expo-router';
+import { resetPassword } from '../../src/lib/authActions';
+import { isFirebaseConfigured } from '../../src/lib/firebase';
+import { useTheme } from '../../src/context/ThemeContext';
+import { Button, ErrorText, Field, Screen } from '../../src/components/UI';
+export default function ForgotPasswordScreen(){const {colors}=useTheme();const[email,setEmail]=useState('');const[busy,setBusy]=useState(false);const[error,setError]=useState('');const[success,setSuccess]=useState('');async function submit(){setError('');setSuccess('');if(!email.trim())return setError('Enter your account email.');setBusy(true);try{await resetPassword(email);setSuccess('Password reset email sent. Check your inbox.');}catch(e){setError(e.message);}finally{setBusy(false);}}return <Screen><ScrollView contentContainerStyle={{flexGrow:1,justifyContent:'center',padding:25}}><Text style={{color:colors.text,fontSize:28,fontWeight:'900',marginBottom:10}}>Reset password</Text><Text style={{color:colors.muted,lineHeight:22,marginBottom:25}}>Enter your email and we’ll send you a password reset link.</Text><Field label="Email address" value={email} onChangeText={setEmail} placeholder="you@example.com" keyboardType="email-address"/><ErrorText>{error}</ErrorText>{success?<Text style={{color:colors.green,marginBottom:12}}>{success}</Text>:null}<Button title="Send reset link" onPress={submit} loading={busy} disabled={!isFirebaseConfigured}/><Link href="/(auth)/login" style={{color:colors.primary,textAlign:'center',marginTop:25,fontWeight:'800'}}>Back to sign in</Link></ScrollView></Screen>;}

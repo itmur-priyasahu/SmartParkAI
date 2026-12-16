@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "SmartParkAI",
+    "slug": "SmartParkAI",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "scheme": "smartparkai",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"],
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "backgroundColor": "#101A16" } },
+    "web": { "bundler": "metro", "output": "static" }
+  }
+}
